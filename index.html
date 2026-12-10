@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Inong Zahrani</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F1E5',
+                            200: '#EFE3CE',
+                            300: '#E2CEB1',
+                        },
+                        latte: {
+                            400: '#C5A582',
+                            500: '#A68059',
+                            600: '#8C6540',
+                            700: '#6E4D2F',
+                            800: '#4A331E',
+                            900: '#2E1F11',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar untuk nuansa coklat-cream */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F1E5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A582;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A68059;
+        }
+
+        /* Rasio aspek khusus sesuai permintaan */
+        .aspect-9-16 {
+            aspect-ratio: 9 / 16;
+        }
+        .aspect-certificate {
+            aspect-ratio: 1.414 / 1; /* Standar Sertifikat A4 Landscape */
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-latte-900 font-sans antialiased selection:bg-latte-400 selection:text-white">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo / Brand -->
+                <a href="#" class="font-serif text-xl md:text-2xl font-bold text-latte-800 tracking-tight flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-latte-600 text-cream-50 flex items-center justify-center text-sm font-sans font-bold">IZ</span>
+                    <span>Inong<span class="text-latte-500">.</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-latte-700">
+                    <a href="#tentang" class="hover:text-latte-500 transition-colors">Profil</a>
+                    <a href="#pendidikan" class="hover:text-latte-500 transition-colors">Pendidikan</a>
+                    <a href="#organisasi" class="hover:text-latte-500 transition-colors">Organisasi</a>
+                    <a href="#kepanitiaan" class="hover:text-latte-500 transition-colors">Kepanitiaan</a>
+                    <a href="#pengalaman-kerja" class="hover:text-latte-500 transition-colors">Pengalaman Kerja</a>
+                    <a href="#keahlian" class="hover:text-latte-500 transition-colors">Keterampilan</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-latte-600 text-cream-50 hover:bg-latte-700 transition-all shadow-sm hover:shadow">
+                        Kolaborasi
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-latte-800 hover:bg-cream-200 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-100 border-b border-cream-200 px-4 pt-2 pb-6 space-y-2">
+            <a href="#tentang" class="block px-4 py-2.5 rounded-xl text-latte-800 font-medium hover:bg-cream-200">Profil Ringkasan</a>
+            <a href="#pendidikan" class="block px-4 py-2.5 rounded-xl text-latte-800 font-medium hover:bg-cream-200">Pendidikan</a>
+            <a href="#organisasi" class="block px-4 py-2.5 rounded-xl text-latte-800 font-medium hover:bg-cream-200">Pengalaman Organisasi</a>
+            <a href="#kepanitiaan" class="block px-4 py-2.5 rounded-xl text-latte-800 font-medium hover:bg-cream-200">Pengalaman Kepanitiaan</a>
+            <a href="#pengalaman-kerja" class="block px-4 py-2.5 rounded-xl text-latte-800 font-medium hover:bg-cream-200">Pengalaman Kerja</a>
+            <a href="#keahlian" class="block px-4 py-2.5 rounded-xl text-latte-800 font-medium hover:bg-cream-200">Keterampilan & Minat</a>
+            <a href="#kontak" class="block px-4 py-3 mt-2 text-center rounded-xl bg-latte-600 text-cream-50 font-semibold">Kontak & Kolaborasi</a>
+        </div>
+    </header>
+
+    <!-- ==================== 1. PROFIL RINGKASAN (HERO SECTION) ==================== -->
+    <section id="tentang" class="relative overflow-hidden py-12 md:py-20 lg:py-24">
+        <!-- Dekorasi latar belakang lembut -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-cream-200/60 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 -left-24 w-72 h-72 bg-latte-400/20 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Kolom Teks Kiri -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-200/80 border border-cream-300 text-latte-700 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-latte-600 animate-pulse"></span>
+                        S1 Manajemen — Universitas Negeri Surabaya
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-latte-900 leading-tight">
+                        Halo, Saya <br class="hidden sm:inline" />
+                        <span class="text-latte-600">Inong Zahrani</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-latte-700 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Mahasiswa S1 Manajemen dengan minat mendalam di bidang <strong class="text-latte-900 font-semibold">Administrasi, Digital Marketing, dan Manajemen Media Sosial</strong>. Berpengalaman dalam mengelola operasional acara, administrasi keuangan, serta komunikasi pelanggan dengan ketelitian tinggi dan semangat berinovasi.
+                    </p>
+
+                    <!-- Info Singkat Lokasi & Kontak -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 text-sm text-latte-700 pt-1">
+                        <span class="inline-flex items-center gap-1.5 bg-cream-100 px-3.5 py-2 rounded-xl border border-cream-200">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-latte-600"></i>
+                            Surabaya, Jawa Timur
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-cream-100 px-3.5 py-2 rounded-xl border border-cream-200">
+                            <i data-lucide="mail" class="w-4 h-4 text-latte-600"></i>
+                            inongzahrani2@gmail.com
+                        </span>
+                    </div>
+
+                    <!-- Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-4">
+                        <a href="#kontak" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-latte-600 text-cream-50 font-semibold hover:bg-latte-700 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                            <span>Ajak Kolaborasi</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#pendidikan" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-cream-100 text-latte-800 border border-cream-300 font-semibold hover:bg-cream-200 transition-all flex items-center justify-center gap-2">
+                            <span>Lihat Riwayat CV</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Foto Profil 9:16 Kanan -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 sm:w-72 md:w-80">
+                        <!-- Frame Belakang Estetik -->
+                        <div class="absolute inset-0 bg-latte-400/30 rounded-3xl transform rotate-3 translate-x-2 translate-y-2"></div>
+                        <div class="absolute inset-0 bg-cream-200 rounded-3xl transform -rotate-2 -translate-x-1 -translate-y-1 border border-cream-300"></div>
+                        
+                        <!-- Container Foto Rasio 9:16 -->
+                        <!-- PANDUAN EDIT GITHUB: Ganti nilai src="..." di bawah ini dengan nama file foto profil kamu (misal: src="assets/profil.jpg") -->
+                        <div class="relative aspect-9-16 w-full rounded-3xl overflow-hidden bg-cream-200 border-4 border-white shadow-xl group">
+                            <img 
+                                id="profile-photo"
+                                src="https://placehold.co/720x1280/E2CEB1/4A331E?text=Foto+Profil+9:16%0A(Edit+di+GitHub)" 
+                                onerror="this.src='https://placehold.co/720x1280/E2CEB1/4A331E?text=Foto+Profil+9:16'"
+                                alt="Foto Profil Inong Zahrani" 
+                                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <!-- Badge halus di bawah foto -->
+                            <div class="absolute bottom-3 inset-x-3 bg-cream-50/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-cream-200 shadow-sm text-center">
+                                <p class="text-xs font-bold text-latte-800">Inong Zahrani</p>
+                                <p class="text-[11px] text-latte-600">Admin & Digital Marketing Enthusiast</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. PENDIDIKAN ==================== -->
+    <section id="pendidikan" class="py-16 md:py-20 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-latte-500">Latar Belakang Akademik</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-latte-900 mt-1">Pendidikan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Item 1 -->
+                <div class="bg-cream-50 p-6 rounded-3xl border-2 border-latte-400/50 shadow-sm relative">
+                    <span class="inline-block px-3 py-1 rounded-full bg-latte-600 text-cream-50 text-xs font-bold mb-3">2024 — Sekarang</span>
+                    <h3 class="text-lg font-bold text-latte-900">Universitas Negeri Surabaya</h3>
+                    <p class="text-sm font-medium text-latte-600 mt-1">S1 Manajemen</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="bg-cream-50 p-6 rounded-3xl border border-cream-200 shadow-sm">
+                    <span class="inline-block px-3 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-bold mb-3">Lulus 2024</span>
+                    <h3 class="text-lg font-bold text-latte-900">SMAN Taruna Nala Jawa Timur</h3>
+                    <p class="text-sm text-latte-600 mt-1">Pendidikan Menengah Atas</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="bg-cream-50 p-6 rounded-3xl border border-cream-200 shadow-sm">
+                    <span class="inline-block px-3 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-bold mb-3">Lulus 2021</span>
+                    <h3 class="text-lg font-bold text-latte-900">SMPN 1 Penajam</h3>
+                    <p class="text-sm text-latte-600 mt-1">Pendidikan Menengah Pertama</p>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="bg-cream-50 p-6 rounded-3xl border border-cream-200 shadow-sm">
+                    <span class="inline-block px-3 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-bold mb-3">Lulus 2018</span>
+                    <h3 class="text-lg font-bold text-latte-900">SDIT Nurul Hikmah Penajam</h3>
+                    <p class="text-sm text-latte-600 mt-1">Pendidikan Dasar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. PENGALAMAN ORGANISASI (DIPISAH) ==================== -->
+    <section id="organisasi" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-latte-500">Kepemimpinan & Kelembagaan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-latte-900 mt-1">Pengalaman Organisasi</h2>
+                <p class="text-latte-700 mt-2 text-sm sm:text-base">Peran aktif dalam struktur organisasi untuk melatih kepemimpinan, koordinasi tim, dan pengawasan program kerja.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                
+                <!-- Card Organisasi 1: House Senate -->
+                <div class="bg-cream-100/60 hover:bg-cream-100 transition-colors rounded-3xl p-6 sm:p-8 border border-cream-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3.5 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-bold">2022 — 2024</span>
+                            <div class="w-10 h-10 rounded-2xl bg-latte-600/10 text-latte-700 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-latte-900">Anggota House Senate</h3>
+                        <p class="text-sm font-semibold text-latte-600 mt-1 mb-4">House Senate (Organisasi Asrama) — SMAN Taruna Nala</p>
+                        
+                        <ul class="space-y-2.5 text-sm text-latte-700 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Bertugas mengawasi dan mengevaluasi kinerja Organisasi Komite Asrama untuk memastikan seluruh program kerja berjalan sesuai target.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Menjadi bagian dari <strong>Komisi 1</strong> yang mengarahkan dan mengoordinasikan seluruh siswa asrama dalam pelaksanaan <em>Big Cleaning Day</em> demi kenyamanan lingkungan asrama.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card Organisasi 2: Wakil Komandan Kopel Bells -->
+                <div class="bg-cream-100/60 hover:bg-cream-100 transition-colors rounded-3xl p-6 sm:p-8 border border-cream-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3.5 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-bold">2023</span>
+                            <div class="w-10 h-10 rounded-2xl bg-latte-600/10 text-latte-700 flex items-center justify-center">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-latte-900">Wakil Komandan Kopel Bells</h3>
+                        <p class="text-sm font-semibold text-latte-600 mt-1 mb-4">Kopel Bells (Organisasi Drum Band)</p>
+                        
+                        <ul class="space-y-2.5 text-sm text-latte-700 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Membantu Komandan dalam mengoordinasikan dan mengarahkan seluruh anggota Kopel Bells selama kegiatan organisasi maupun latihan rutin.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Mengawasi kedisiplinan serta memastikan setiap anggota menjalankan tugas dan tanggung jawab masing-masing.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Menjaga kekompakan, komunikasi efektif, dan kerja sama antaranggota demi kelancaran penampilan drum band.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PENGALAMAN KEPANITIAAN & KEGIATAN (DIPISAH) ==================== -->
+    <section id="kepanitiaan" class="py-16 md:py-24 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-latte-500">Manajemen Acara & Kompetisi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-latte-900 mt-1">Pengalaman Kepanitiaan & Kegiatan</h2>
+                <p class="text-latte-700 mt-2 text-sm sm:text-base">Kontribusi dalam merancang konsep acara, pengelolaan anggaran kewirausahaan, hingga pengabdian masyarakat.</p>
+            </div>
+
+            <div class="space-y-6">
+                
+                <!-- HIGHLIGHT CARD: Staff Sie Acara Manajemen Abdi Desa VII (DENGAN SERTIFIKAT) -->
+                <div class="bg-cream-50 rounded-3xl p-6 sm:p-8 border-2 border-latte-400/50 shadow-md">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Deskripsi (7 Kolom) -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3.5 py-1 rounded-full bg-latte-600 text-cream-50 text-xs font-bold">2025</span>
+                                <span class="px-3 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-semibold">Pengabdian Masyarakat</span>
+                            </div>
+
+                            <div>
+                                <h3 class="text-2xl font-bold text-latte-900">Staff Sie Acara — Manajemen Abdi Desa VII (MADE)</h3>
+                                <p class="text-latte-600 font-medium text-sm mt-1">Program Studi S1 Manajemen, Universitas Negeri Surabaya</p>
+                            </div>
+
+                            <ul class="space-y-2.5 text-sm sm:text-base text-latte-700 leading-relaxed">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-latte-500 shrink-0"></span>
+                                    <span>Berpartisipasi aktif dalam menyusun konsep dan rangkaian kegiatan selama pelaksanaan program pengabdian masyarakat Manajemen Abdi Desa VII.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-latte-500 shrink-0"></span>
+                                    <span>Menyusun <em>rundown</em> (susunan acara) secara terperinci serta mengatur alur kegiatan di lapangan agar berjalan tepat waktu.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-latte-500 shrink-0"></span>
+                                    <span>Berkoordinasi lintas divisi dan panitia untuk memastikan setiap sesi kegiatan terlaksana dengan lancar.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Bingkai Foto Ukuran Sertifikat (5 Kolom) -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-cream-100 p-4 rounded-2xl border border-cream-300">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="text-xs font-bold text-latte-700 uppercase tracking-wider flex items-center gap-1.5">
+                                        <i data-lucide="award" class="w-4 h-4 text-latte-600"></i>
+                                        Sertifikat Kepanitiaan
+                                    </span>
+                                    <button onclick="openCertModal()" class="text-xs font-semibold text-latte-600 hover:text-latte-800 underline flex items-center gap-1">
+                                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Perbesar
+                                    </button>
+                                </div>
+
+                                <!-- Rasio Sertifikat Landscape (A4 1.414:1) -->
+                                <!-- PANDUAN EDIT GITHUB: Ganti src di bawah ini dengan gambar sertifikat MADE VII kamu -->
+                                <div onclick="openCertModal()" class="aspect-certificate w-full rounded-xl overflow-hidden bg-white border-2 border-cream-300 shadow-sm cursor-pointer group relative">
+                                    <img 
+                                        id="cert-image"
+                                        src="https://placehold.co/1414x1000/F7F1E5/4A331E?text=Sertifikat+Staff+Sie+Acara%0AManajemen+Abdi+Desa+VII%0A(Edit+Foto+di+GitHub)" 
+                                        onerror="this.src='https://placehold.co/1414x1000/F7F1E5/4A331E?text=Sertifikat+MADE+VII'"
+                                        alt="Sertifikat Staff Sie Acara Manajemen Abdi Desa VII" 
+                                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                    <div class="absolute inset-0 bg-latte-900/0 group-hover:bg-latte-900/15 transition-colors flex items-center justify-center">
+                                        <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-cream-50/95 text-latte-900 text-xs font-semibold px-3 py-1.5 rounded-full shadow">
+                                            Klik untuk melihat sertifikat
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Kepanitiaan Lainnya -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Bendahara Kewirausahaan MAPIFY -->
+                    <div class="bg-cream-50 rounded-3xl p-6 sm:p-7 border border-cream-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-bold">2026</span>
+                            <span class="text-xs font-medium text-latte-500">Kewirausahaan Kampus</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-latte-900">Bendahara — Kewirausahaan MAPIFY</h3>
+                        <p class="text-xs font-semibold text-latte-600 mb-3">Manajemen, Universitas Negeri Surabaya</p>
+                        <ul class="space-y-2 text-sm text-latte-700">
+                            <li class="flex items-start gap-2">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Mengelola dan mencatat seluruh pemasukan serta pengeluaran keuangan usaha secara transparan.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Menyusun dan memantau anggaran kebutuhan operasional agar penggunaan dana sesuai perencanaan.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Peserta Lomba MBION -->
+                    <div class="bg-cream-50 rounded-3xl p-6 sm:p-7 border border-cream-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-bold">Kompetisi Bisnis</span>
+                            <span class="text-xs font-medium text-latte-500">UNESA</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-latte-900">Peserta Lomba — Management Business Competition (MBION)</h3>
+                        <p class="text-xs font-semibold text-latte-600 mb-3">Manajemen, Universitas Negeri Surabaya</p>
+                        <ul class="space-y-2 text-sm text-latte-700">
+                            <li class="flex items-start gap-2">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Mengembangkan kemampuan berpikir kritis, kreativitas, dan pemecahan masalah studi kasus bisnis.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Menganalisis permasalahan serta merumuskan peluang pengembangan bisnis secara terstruktur.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Staff Sie Acara Malam Spektakuler -->
+                    <div class="bg-cream-50 rounded-3xl p-6 sm:p-7 border border-cream-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-bold">2023</span>
+                            <span class="text-xs font-medium text-latte-500">Kegiatan Angkatan SMA</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-latte-900">Staff Sie Acara — Malam Spektakuler</h3>
+                        <p class="text-xs font-semibold text-latte-600 mb-3">SMAN Taruna Nala Jawa Timur</p>
+                        <ul class="space-y-2 text-sm text-latte-700">
+                            <li class="flex items-start gap-2">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Menyusun konsep dan rangkaian kegiatan malam keakraban untuk mempererat kebersamaan antarsiswa.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Merancang susunan acara serta memastikan setiap sesi berjalan menarik dan sesuai jadwal.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Rangkaian Kepanitiaan Asrama -->
+                    <div class="bg-cream-50 rounded-3xl p-6 sm:p-7 border border-cream-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-cream-200 text-latte-800 text-xs font-bold">2022 — 2023</span>
+                            <span class="text-xs font-medium text-latte-500">Kepanitiaan Asrama</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-latte-900">Panitia Event Tahunan Asrama</h3>
+                        <p class="text-xs font-semibold text-latte-600 mb-3">Sie Acara, Sie Dekorasi & Sie Konsumsi</p>
+                        <ul class="space-y-2 text-sm text-latte-700">
+                            <li class="flex items-start gap-2">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span><strong>Sie Acara Movie Night (2022):</strong> Menyusun konsep dan mengatur alur jalannya kegiatan.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span><strong>Sie Dekorasi (2022):</strong> Menata dekorasi untuk <em>Welcoming Party</em> & <em>Farewell Party</em> kelas 12.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-latte-500 shrink-0"></span>
+                                <span><strong>Sie Konsumsi (2023):</strong> Mengatur kebutuhan dan distribusi konsumsi pada <em>Welcoming Party</em> & <em>Farewell Party</em>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PENGALAMAN KERJA (DENGAN 2 FOTO 9:16) ==================== -->
+    <section id="pengalaman-kerja" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-latte-500">Karier & Profesional</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-latte-900 mt-1">Pengalaman Kerja</h2>
+                <p class="text-latte-700 mt-2 text-sm sm:text-base">Pengalaman praktis dalam mengelola administrasi bisnis, pelayanan pelanggan, dan strategi konten media sosial.</p>
+            </div>
+
+            <div class="bg-cream-100/60 rounded-3xl p-6 sm:p-8 lg:p-10 border border-cream-200 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                    
+                    <!-- Detail Pekerjaan (7 Kolom) -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-200 pb-4">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full bg-latte-600 text-cream-50 text-xs font-semibold mb-2">
+                                    2026 — Sekarang
+                                </span>
+                                <h3 class="text-2xl font-bold text-latte-900">Admin & Social Media Handler</h3>
+                                <p class="text-latte-600 font-medium flex items-center gap-1.5 mt-0.5">
+                                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                    Jastipin Popow — UMKM Jasa Titip Produk Bangkok
+                                </p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-latte-700 text-sm sm:text-base leading-relaxed">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Melayani pertanyaan dan kebutuhan pelanggan terkait informasi produk, harga, pemesanan, serta proses pembelian secara responsif.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Mengelola administrasi pesanan pelanggan, termasuk pencatatan data pemesanan, pembayaran uang muka (DP), dan pelunasan.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Bertanggung jawab mengelola media sosial sebagai sarana promosi dan komunikasi utama dengan calon pelanggan.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Membuat desain materi promosi (poster & konten visual) serta menyusun pembaruan katalog produk secara berkala.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-latte-500 shrink-0"></span>
+                                <span>Mengelola publikasi konten dan menginformasikan perkembangan pesanan pelanggan hingga tahap pengiriman.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Galeri 2 Foto Ukuran 9:16 (5 Kolom) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-cream-50 p-4 sm:p-5 rounded-2xl border border-cream-200">
+                            <p class="text-xs font-semibold text-latte-600 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                                <i data-lucide="image" class="w-4 h-4"></i>
+                                Dokumentasi Pekerjaan (9:16)
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                                <!-- Foto Kerja 1 (Rasio 9:16) -->
+                                <!-- PANDUAN EDIT GITHUB: Ganti src di bawah ini dengan foto dokumentasi kerja ke-1 -->
+                                <div class="aspect-9-16 rounded-2xl overflow-hidden bg-cream-200 border-2 border-white shadow-sm group relative">
+                                    <img 
+                                        src="https://placehold.co/540x960/E2CEB1/4A331E?text=Foto+Kerja+1%0A(9:16)" 
+                                        onerror="this.src='https://placehold.co/540x960/E2CEB1/4A331E?text=Foto+Kerja+1'"
+                                        alt="Dokumentasi Jastipin Popow 1" 
+                                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                </div>
+
+                                <!-- Foto Kerja 2 (Rasio 9:16) -->
+                                <!-- PANDUAN EDIT GITHUB: Ganti src di bawah ini dengan foto dokumentasi kerja ke-2 -->
+                                <div class="aspect-9-16 rounded-2xl overflow-hidden bg-cream-200 border-2 border-white shadow-sm group relative">
+                                    <img 
+                                        src="https://placehold.co/540x960/D5BDA2/4A331E?text=Foto+Kerja+2%0A(9:16)" 
+                                        onerror="this.src='https://placehold.co/540x960/D5BDA2/4A331E?text=Foto+Kerja+2'"
+                                        alt="Dokumentasi Jastipin Popow 2" 
+                                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. KETERAMPILAN, AKTIVITAS & MINAT ==================== -->
+    <section id="keahlian" class="py-16 md:py-24 bg-cream-100/70 border-t border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-latte-500">Kompetensi & Kemampuan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-latte-900 mt-1">Keterampilan, Aktivitas & Minat</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Technical Skills -->
+                <div class="bg-cream-50 p-6 rounded-3xl border border-cream-200 shadow-sm">
+                    <h3 class="text-base font-bold text-latte-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="briefcase" class="w-5 h-5 text-latte-600"></i>
+                        Technical Skills
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Social Media Management</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Digital Marketing</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Content Creation</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Administrasi</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Customer Service</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Data Entry</span>
+                    </div>
+                </div>
+
+                <!-- Software Skills -->
+                <div class="bg-cream-50 p-6 rounded-3xl border border-cream-200 shadow-sm">
+                    <h3 class="text-base font-bold text-latte-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="laptop" class="w-5 h-5 text-latte-600"></i>
+                        Software Skills
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Microsoft Word</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Microsoft Excel</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Google Docs</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Google Sheets</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Canva</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">CapCut</span>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="bg-cream-50 p-6 rounded-3xl border border-cream-200 shadow-sm">
+                    <h3 class="text-base font-bold text-latte-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-latte-600"></i>
+                        Soft Skills
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Komunikasi</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Berpikir Kritis</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Manajemen Waktu</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Kerja Sama Tim</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Problem Solving</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Leadership</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cream-100 border border-cream-200 text-xs sm:text-sm font-medium text-latte-800">Attention to Detail</span>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="bg-cream-50 p-6 rounded-3xl border border-cream-200 shadow-sm">
+                    <h3 class="text-base font-bold text-latte-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="languages" class="w-5 h-5 text-latte-600"></i>
+                        Languages
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center justify-between bg-cream-100/80 px-4 py-3 rounded-2xl border border-cream-200">
+                            <span class="font-semibold text-latte-900">Bahasa Indonesia</span>
+                            <span class="px-3 py-0.5 rounded-full bg-latte-600 text-cream-50 text-xs font-medium">Native</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-cream-100/80 px-4 py-3 rounded-2xl border border-cream-200">
+                            <span class="font-semibold text-latte-900">Bahasa Inggris</span>
+                            <span class="px-3 py-0.5 rounded-full bg-cream-200 text-latte-800 text-xs font-medium">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTAK & KOLABORASI ==================== -->
+    <section id="kontak" class="py-16 md:py-24 bg-cream-200/60 border-t border-cream-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-latte-600">Mari Terhubung</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-latte-900 mt-1">Kontak & Kolaborasi</h2>
+                <p class="text-latte-700 mt-2 text-sm sm:text-base">
+                    Tertarik untuk berkolaborasi, menawarkan peluang magang/kerja, atau berdiskusi seputar proyek? Isi formulir di bawah dan kirim langsung melalui WhatsApp atau Email.
+                </p>
+            </div>
+
+            <div class="bg-cream-50 rounded-3xl p-6 sm:p-10 border border-cream-300 shadow-lg">
+                <form id="collaboration-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Nama -->
+                        <div>
+                            <label for="sender-name" class="block text-sm font-semibold text-latte-800 mb-1.5">
+                                Nama Lengkap <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="sender-name" 
+                                required
+                                placeholder="Contoh: Budi Santoso"
+                                class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 border border-cream-300 text-latte-900 placeholder-latte-400 focus:outline-none focus:ring-2 focus:ring-latte-500 focus:bg-white transition-all text-sm"
+                            />
+                        </div>
+
+                        <!-- Instansi / Perusahaan -->
+                        <div>
+                            <label for="sender-org" class="block text-sm font-semibold text-latte-800 mb-1.5">
+                                Instansi / Perusahaan
+                            </label>
+                            <input 
+                                type="text" 
+                                id="sender-org" 
+                                placeholder="Contoh: PT Maju Bersama / Organisasi"
+                                class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 border border-cream-300 text-latte-900 placeholder-latte-400 focus:outline-none focus:ring-2 focus:ring-latte-500 focus:bg-white transition-all text-sm"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Subjek / Keperluan -->
+                    <div>
+                        <label for="sender-subject" class="block text-sm font-semibold text-latte-800 mb-1.5">
+                            Subjek / Keperluan <span class="text-red-500">*</span>
+                        </label>
+                        <select 
+                            id="sender-subject"
+                            class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 border border-cream-300 text-latte-900 focus:outline-none focus:ring-2 focus:ring-latte-500 focus:bg-white transition-all text-sm"
+                        >
+                            <option value="Tawaran Kerja / Magang (Internship)">Tawaran Kerja / Magang (Internship)</option>
+                            <option value="Kolaborasi Proyek / Social Media Management">Kolaborasi Proyek / Social Media Management</option>
+                            <option value="Undangan Kepanitiaan / Pembicara">Undangan Kepanitiaan / Acara</option>
+                            <option value="Lainnya">Keperluan Lainnya</option>
+                        </select>
+                    </div>
+
+                    <!-- Pesan Detail -->
+                    <div>
+                        <label for="sender-message" class="block text-sm font-semibold text-latte-800 mb-1.5">
+                            Pesan Detail <span class="text-red-500">*</span>
+                        </label>
+                        <textarea 
+                            id="sender-message" 
+                            rows="4" 
+                            required
+                            placeholder="Tuliskan detail pesan, rincian kolaborasi, atau informasi yang ingin disampaikan..."
+                            class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 border border-cream-300 text-latte-900 placeholder-latte-400 focus:outline-none focus:ring-2 focus:ring-latte-500 focus:bg-white transition-all text-sm"
+                        ></textarea>
+                    </div>
+
+                    <!-- Notifikasi Validasi Kustom (Pengganti alert) -->
+                    <div id="form-feedback" class="hidden p-3.5 rounded-2xl text-sm font-medium"></div>
+
+                    <!-- Tombol Kirim ke WhatsApp & Email -->
+                    <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button 
+                            type="button" 
+                            onclick="sendToWhatsApp()"
+                            class="w-full py-3.5 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold shadow-sm hover:shadow transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base"
+                        >
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Kirim via WhatsApp</span>
+                        </button>
+
+                        <button 
+                            type="button" 
+                            onclick="sendToEmail()"
+                            class="w-full py-3.5 px-6 rounded-2xl bg-latte-700 hover:bg-latte-800 text-cream-50 font-semibold shadow-sm hover:shadow transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base"
+                        >
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                            <span>Kirim via Email</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Kontak Langsung di Bawah Form -->
+                <div class="mt-8 pt-6 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-latte-700">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-latte-600"></i>
+                        <span>WhatsApp: <strong class="text-latte-900">0852-3493-1088</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="at-sign" class="w-4 h-4 text-latte-600"></i>
+                        <span>Email: <strong class="text-latte-900">inongzahrani2@gmail.com</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-latte-900 text-cream-200 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <p class="font-serif text-base font-bold text-cream-50">Inong Zahrani</p>
+            <p class="text-cream-300 text-center">© 2026 Inong Zahrani. Dibuat dengan penuh dedikasi.</p>
+            <a href="#" class="text-cream-200 hover:text-white inline-flex items-center gap-1 transition-colors">
+                <span>Kembali ke atas</span>
+                <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL PREVIEW SERTIFIKAT ==================== -->
+    <div id="cert-modal" class="fixed inset-0 z-50 hidden bg-latte-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeCertModal()">
+        <div class="relative max-w-4xl w-full bg-cream-50 rounded-3xl p-4 sm:p-6 shadow-2xl border border-cream-300" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-3">
+                <h4 class="font-bold text-latte-900 text-sm sm:text-base">Sertifikat Staff Sie Acara — Manajemen Abdi Desa VII</h4>
+                <button onclick="closeCertModal()" class="p-2 rounded-full bg-cream-200 hover:bg-cream-300 text-latte-900 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="aspect-certificate w-full rounded-2xl overflow-hidden bg-cream-100 border border-cream-200">
+                <img id="modal-cert-img" src="" alt="Preview Sertifikat" class="w-full h-full object-contain" />
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tutup menu mobile saat link diklik
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Modal Preview Sertifikat
+        function openCertModal() {
+            const certSrc = document.getElementById('cert-image').src;
+            document.getElementById('modal-cert-img').src = certSrc;
+            document.getElementById('cert-modal').classList.remove('hidden');
+        }
+
+        function closeCertModal() {
+            document.getElementById('cert-modal').classList.add('hidden');
+        }
+
+        // Helper tampilkan pesan status form (tanpa alert)
+        function showFeedback(message, isError = false) {
+            const feedbackEl = document.getElementById('form-feedback');
+            feedbackEl.textContent = message;
+            feedbackEl.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800');
+            if (isError) {
+                feedbackEl.classList.add('bg-red-100', 'text-red-800');
+            } else {
+                feedbackEl.classList.add('bg-green-100', 'text-green-800');
+            }
+        }
+
+        // Ambil dan validasi data formulir
+        function getFormData() {
+            const name = document.getElementById('sender-name').value.trim();
+            const org = document.getElementById('sender-org').value.trim() || '-';
+            const subject = document.getElementById('sender-subject').value;
+            const message = document.getElementById('sender-message').value.trim();
+
+            if (!name || !message) {
+                showFeedback('Mohon lengkapi Nama Lengkap dan Pesan Detail terlebih dahulu.', true);
+                return null;
+            }
+            return { name, org, subject, message };
+        }
+
+        // Kirim ke WhatsApp (085234931088 -> 6285234931088)
+        function sendToWhatsApp() {
+            const data = getFormData();
+            if (!data) return;
+
+            const phone = '6285234931088';
+            const text = `Halo Inong Zahrani, saya ingin terhubung untuk kolaborasi.%0A%0A` +
+                         `*Nama:* ${encodeURIComponent(data.name)}%0A` +
+                         `*Instansi:* ${encodeURIComponent(data.org)}%0A` +
+                         `*Keperluan:* ${encodeURIComponent(data.subject)}%0A` +
+                         `*Pesan Detail:*%0A${encodeURIComponent(data.message)}`;
+
+            showFeedback('Membuka WhatsApp untuk mengirim pesan...', false);
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        // Kirim ke Email (inongzahrani2@gmail.com)
+        function sendToEmail() {
+            const data = getFormData();
+            if (!data) return;
+
+            const email = 'inongzahrani2@gmail.com';
+            const mailSubject = encodeURIComponent(`[Kolaborasi Portfolio] ${data.subject} - ${data.name}`);
+            const mailBody = encodeURIComponent(
+                `Halo Inong Zahrani,\n\n` +
+                `Perkenalkan, saya:\n` +
+                `Nama: ${data.name}\n` +
+                `Instansi/Perusahaan: ${data.org}\n` +
+                `Subjek/Keperluan: ${data.subject}\n\n` +
+                `Pesan Detail:\n${data.message}\n\n` +
+                `Terima kasih.`
+            );
+
+            showFeedback('Membuka aplikasi Email...', false);
+            window.location.href = `mailto:${email}?subject=${mailSubject}&body=${mailBody}`;
+        }
+    </script>
+</body>
+</html>
